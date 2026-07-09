@@ -1,0 +1,264 @@
+/* 全体設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ヘッダー */
+header {
+    background-color: #004d99; /* 落ち着いた青色 */
+    color: #7e7e7e;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+nav ul {
+    list-style-type: none; /* リストスタイルをなしに設定 */
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0; /* パディングを削除 */
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* セクション */
+section {
+    padding: 2rem;
+    margin: 1.5rem 0;
+    background-color: #f0ded3;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+
+    /* セクション全体を中央揃え */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+section h2 {
+    color: #004d99;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+section p,
+section ul {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* すべてのul要素に対してリストスタイルを削除 */
+ul {
+    list-style-type: none; /* ディスクリストスタイルを削除 */
+    padding-left: 0; /* パディングを削除 */
+}
+
+ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* 路線図画像 */
+section#路線図 img {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 1rem;
+    border-radius: 5px;
+}
+
+/* フッター */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #252525;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.link_dez {
+    text-align: center;
+    padding: 1rem;
+    color: #000000;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* フッターリンクのデザイン */
+#tq_footer a {
+    color: white;
+    text-decoration: none;
+}
+
+#tq_footer a:hover {
+    text-decoration: underline; /* マウスオーバー時に下線を表示 */
+}
+
+/* リンクグループの配置 */
+.footer_top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* スクリーンサイズに応じた列数 */
+@media (min-width: 768px) {
+    .footer_top {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+.link_genre {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer_bottom_link,
+.footer_bottom_link02 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none; /* リストスタイルをなしに設定 */
+    padding: 0; /* パディングを削除 */
+    margin-top: 20px;
+}
+
+.footer_bottom_link li,
+.footer_bottom_link02 li {
+    flex: 1 1 auto;
+}
+
+.copy {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+}
+
+/* メインコンテンツ */
+.content {
+    text-align: center; /* テキストを中央揃え */
+    margin: 0 auto; /* マージンを自動にして、要素を中央に配置 */
+    padding: 20px; /* パディングを追加して、内側のスペースを確保 */
+}
+
+/* スクロールトップボタン */
+.scroll-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    display: none; /* 初期は非表示 */
+}
+
+.scroll-top.show {
+    display: block; /* スクロールしたら表示 */
+}
+
+.topLink_pc a {
+    text-decoration: underline; /* 下線を引く */
+    font-size: 1.2rem; /* 文字サイズを少し大きくする */
+    margin-top: 20px; /* 上にスペースを追加 */
+    display: inline-block; /* マージンを適用するためにインラインブロックにする */
+}
+
+.topLink_sp a {
+    text-decoration: underline; /* 下線を引く */
+    font-size: 1.2rem; /* 文字サイズを少し大きくする */
+    margin-top: 20px; /* 上にスペースを追加 */
+    display: inline-block; /* マージンを適用するためにインラインブロックにする */
+}
+/* 運行情報の iframe ボックス */
+.info-box {
+    width: 100%;
+    height: 200px; /* 高さを調整 */
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    color: #333;
+    font-size: 1rem;
+    font-family: Arial, sans-serif;
+    text-align: center; /* 中央ぞろえ */
+    padding: 10px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-image: url('main/1.gif');
+    background-size: cover; /* 全体に画像をカバー */
+    background-repeat: no-repeat; /* 繰り返さない */
+    background-attachment: fixed; /* ページスクロールに関係なく固定 */
+    background-position: center; /* 画面中央に配置 */
+}
+li a {
+    margin-left: 5px; /* リンクの左側にスペースを追加 */
+    display: inline; /* 各 li 要素をインラインで表示 */
+}
+/* 外部リンクのスタイル */
+.external-link {
+    text-decoration: none; /* 下線を消す */
+    color: blue; /* リンクの色 */
+    position: relative; /* アイコン位置調整のため */
+}
+
+/* リンクの後にアイコンを追加 */
+.external-link::after {
+    content: '\f35d'; /* Font Awesomeの外部リンクアイコンのUnicode */
+    font-family: "Font Awesome 5 Free"; /* フォントファミリー */
+    font-weight: 900; /* 太字 */
+    font-size: 0.8em; /* アイコンのサイズ */
+    margin-left: 5px; /* リンクとアイコンの間にスペース */
+    color: gray; /* アイコンの色 */
+    vertical-align: middle; /* アイコンの垂直揃え */
+}
+.article {
+    display: inline-block;       /* テキストの下にのみ下線を引くためにインラインブロックに */
+    padding-bottom: 2px;         /* 下線との間隔を調整 */
+    border-bottom: 2px solid #004d99; /* 下線の色と太さ */
+    width: 750px;                /* 下線の長さを指定 */
+    font-weight: bold;           /* 太字にして見出しらしさを強調 */
+}
+.image-container {
+    max-width: 600px;
+    height: auto;
+}

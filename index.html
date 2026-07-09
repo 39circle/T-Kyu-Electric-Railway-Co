@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T急電気鐡道株式会社 - 公式ウェブサイト</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <a href="../index.html"><img src="./main/comp.png" alt="T急電気鐡道株式会社" style="max-width: 600px; display: block; margin-left: 0;"></a>
+        <nav>
+            <ul>
+                <li><a href="#運行情報">運行情報</a></li>
+                <li><a href="#路線図">路線案内・駅情報</a></li>
+                <li><a href="#時刻表">時刻表</a></li>
+                <li><a href="#お知らせ">お知らせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 各セクション -->
+    <section id="運行情報">
+        <h2>運行情報</h2>
+        <p>T急線全線は全線で平常通り運転しています。</p>
+        <!--<iframe src="./運行情報.txt" class="info-box"></iframe> -->
+    </section>
+
+    <section id="路線図">
+        <h2>路線図</h2>
+        <!-- サムネイル画像 -->
+        <img src="main/map.png" alt="路線図" style="width: 100%; max-width: 600px; display: block; margin: 0 auto; border-radius: 5px; cursor: pointer;" onclick="openPopup()">
+        
+        <!-- ポップアウト表示のエリア -->
+        <div id="popup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); justify-content: center; align-items: center;">
+            <span onclick="closePopup()" style="position: absolute; top: 20px; right: 20px; color: white; font-size: 2rem; cursor: pointer;">&times;</span>
+            <img src="main/map.png" alt="拡大路線図" style="max-width: 90%; max-height: 90%; border-radius: 5px;">
+        </div>
+        <p><br>各路線の詳しい情報は<a href="station/station_idex.html">こちら</a>。</p>
+    </section>
+    <script>
+        // ポップアウトを開く関数
+        function openPopup() {
+            document.getElementById("popup").style.display = "flex";
+        }
+    
+        // ポップアウトを閉じる関数
+        function closePopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+    </script>
+
+    <!--
+    <section id="時刻表">
+        <h2>時刻表</h2>
+        <p>主要駅の時刻表をご覧いただけます。</p>
+        <a href="pdf/timetable.pdf" download>時刻表をダウンロード</a>
+    </section>
+    -->
+
+    <section id="お知らせ">
+        <h2>お知らせ</h2>
+        <ul>
+            <li><a href="info/新型列車導入.html" class="link_dez">新型列車導入のお知らせ</a></li>
+            <li><a href="info/駅の一部改装工事.html" class="link_dez">駅の一部改装工事について</a></li>
+            <li><a href="info/計画運休情報.html" class="link_dez">メンテナンスによる運休情報</a></li>
+        </ul>
+    </section>
+
+    <!-- フッター -->
+    <footer id="tq_footer">
+        <div id="footer_content">
+            <p class="topLink_sp"><a href="/" data-tq-ga="footer_link">T急電気鐡道トップ</a></p><br>
+            <div class="footer_top">
+                <div class="footer_top_link">
+                    <p class="link_genre"><a href="railway/railway.html" data-tq-ga="footer_link">鉄道・きっぷの予約</a></p>
+                    <ul class="category_link noJQ">
+                        <li><a href="railway/booking.html" data-tq-ga="footer_link">きっぷの予約</a></li>
+                        <li><a href="railway/delay_certificate.html" data-tq-ga="footer_link">遅延証明書</a></li>
+                        <li><a href="railway/extratrain.html" data-tq-ga="footer_link">臨時列車</a></li>
+                        <li><a href="resourcepack/main.php" data-tq-ga="footer_link">リソースパック</a></li>
+                    </ul>
+                </div>
+                <div class="footer_top_link">
+                    <p class="link_genre"><a href="company/company.html" data-tq-ga="footer_link">企業情報</a></p>
+                    <ul class="category_link noJQ">
+                        <li><a href="company/about.html" data-tq-ga="footer_link">企業概要</a></li>
+                        <li><a href="company/ir.html" data-tq-ga="footer_link">IR情報</a></li>
+                        <li><a href="company/csr.html" data-tq-ga="footer_link">CSR活動</a></li>
+                        <li><a href="company/press.html" data-tq-ga="footer_link">ニュースリリース</a></li>
+                    </ul>
+                </div>
+                <div class="footer_top_link">
+                    <p class="link_genre"><a href="company/recruit.html" data-tq-ga="footer_link">採用情報</a></p>
+                </div></div><br>
+
+                <a href="https://example.com" class="external-link" target="_blank">Example.com</a>
+
+            <div class="footer_bottom">
+                <ul class="footer_bottom_link">
+                    <li><a href="other/safety.html" data-tq-ga="footer_link">安全への取り組み</a></li>
+                    <li><a href="other/assistance.html" data-tq-ga="footer_link">お身体の不自由なお客さまへ</a></li>
+                    <li><a href="other/faq.html" data-tq-ga="footer_link">よくある質問</a></li>
+                    <li><a href="other/press.html" data-tq-ga="footer_link">ニュースリリース一覧</a></li>
+                </ul><br>
+
+                <ul class="footer_bottom_link02">
+                    <li><a href="other2/terms.html" data-tq-ga="footer_link">ウェブサイト利用規約</a></li>
+                    <li><a href="other2/privacy.html" data-tq-ga="footer_link">個人情報保護方針</a></li>
+                    <li><a href="other2/compliance.html" data-tq-ga="footer_link">コンプライアンス</a></li>
+                    <li><a href="other2/accessibility.html" data-tq-ga="footer_link">ウェブアクセシビリティ方針</a></li>
+                </ul>
+            </div></div><br><br>
+        <p class="copy">Copyright © T急電気鐡道株式会社 All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
