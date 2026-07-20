@@ -201,3 +201,17 @@ header nav ul li a:hover {
     border-top: 1px solid #333333;
     padding-top: 20px;
 }
+
+/* フッターのグループ画像用スタイル（中央寄せ） */
+        .footer-group-logos {
+            text-align: center;
+            margin: 15px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        .footer-group-logos img {
+            max-height: 40px;
+            vertical-align: middle;
+        }
