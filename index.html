@@ -6,14 +6,39 @@
     <title>T急電気鐡道株式会社 - 公式ウェブサイト</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+<style>
+        /* ヘッダー固定時のアンカー位置調整とレイアウト崩れ・はみ出し防止用スタイル */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding-top: 120px; /* 固定ヘッダー分の高さを確保 */
+            overflow-x: hidden; /* 横方向のはみ出し・見切れを防止 */
+        }
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        section {
+            scroll-margin-top: 130px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+    </style>
 <body>
     <header>
-        <a href="../index.html"><img src="./main/comp.png" alt="T急電気鐡道株式会社" style="max-width: 600px; display: block; margin-left: 0;"></a>
+        <a href="./index.html"><img src="./main/comp.png" alt="T急電気鐡道株式会社" style="max-width: 600px; display: block; margin-left: 0;"></a>
         <nav>
             <ul>
                 <li><a href="#運行情報">運行情報</a></li>
                 <li><a href="#路線図">路線案内・駅情報</a></li>
-                <li><a href="#時刻表">時刻表</a></li>
                 <li><a href="#お知らせ">お知らせ</a></li>
             </ul>
         </nav>
@@ -75,10 +100,9 @@
                 <div class="footer_top_link">
                     <p class="link_genre"><a href="railway/railway.html" data-tq-ga="footer_link">鉄道・きっぷの予約</a></p>
                     <ul class="category_link noJQ">
-                        <li><a href="railway/booking.html" data-tq-ga="footer_link">きっぷの予約</a></li>
+                        <li><a href="railway/booking.html" data-tq-ga="footer_link">きっぷの予約・運賃</a></li>
                         <li><a href="railway/delay_certificate.html" data-tq-ga="footer_link">遅延証明書</a></li>
                         <li><a href="railway/extratrain.html" data-tq-ga="footer_link">臨時列車</a></li>
-                        <li><a href="resourcepack/main.php" data-tq-ga="footer_link">リソースパック</a></li>
                     </ul>
                 </div>
                 <div class="footer_top_link">
@@ -93,8 +117,6 @@
                 <div class="footer_top_link">
                     <p class="link_genre"><a href="company/recruit.html" data-tq-ga="footer_link">採用情報</a></p>
                 </div></div><br>
-
-                <a href="https://example.com" class="external-link" target="_blank">Example.com</a>
 
             <div class="footer_bottom">
                 <ul class="footer_bottom_link">

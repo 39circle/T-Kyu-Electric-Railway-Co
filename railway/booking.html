@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>運賃計算・乗車案内 - T急電気鐡道株式会社</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header>
+        <a href="../index.html"><img src="../main/comp.png" alt="T急電気鐡道株式会社" style="max-width: 600px; display: block; margin-left: 0;"></a>
+        <nav>
+            <ul>
+                <li><a href="../index.html#運行情報">運行情報</a></li>
+                <li><a href="../index.html#路線図">路線案内・駅情報</a></li>
+                <li><a href="../index.html#お知らせ">お知らせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 運賃計算メインセクション -->
+    <section id="fare-calculator">
+        <h2>運賃・乗車券計算</h2>
+        <p>発着駅を選択してください。路線ネットワークに基づいた最短経路の運賃（きっぷ・ICカード）を計算します。</p>
+        
+        <div class="calculator-box" style="display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0;">
+            <div style="flex: 1; min-width: 250px;">
+                <label for="fromStation" style="font-weight: bold; display: block; margin-bottom: 5px;">出発駅:</label>
+                <select id="fromStation" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc;"></select>
+            </div>
+            <div style="flex: 1; min-width: 250px;">
+                <label for="toStation" style="font-weight: bold; display: block; margin-bottom: 5px; color: #e65100;">到着駅:</label>
+                <select id="toStation" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc;"></select>
+            </div>
+        </div>
+
+        <button onclick="searchFare()" style="background-color: #ff6f00; color: white; border: none; padding: 12px 30px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%;">運賃を計算する</button>
+
+        <!-- 結果表示エリア -->
+        <div id="resultArea" style="margin-top: 30px; display: none; background: #fff3e0; padding: 20px; border-radius: 8px; border: 1px solid #ffcc80;">
+            <h3 style="margin-top: 0; color: #e65100; border-bottom: 2px solid #ffb74d; padding-bottom: 8px;">計算結果</h3>
+            <p id="routeText" style="font-weight: bold; font-size: 16px;"></p>
+            <p id="pathText" style="font-size: 14px; color: #555; margin-top: 5px;"></p>
+            <div style="display: flex; gap: 20px; margin-top: 15px;">
+                <div style="flex: 1; background: white; padding: 15px; border-radius: 6px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    <span style="font-size: 14px; color: #666;">きっぷ（現金）</span>
+                    <div id="ticketPrice" style="font-size: 24px; font-weight: bold; color: #333; margin-top: 5px;">- 円</div>
+                </div>
+                <div style="flex: 1; background: white; padding: 15px; border-radius: 6px; text-align: center; border: 2px solid #ff6f00; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    <span style="font-size: 14px; color: #e65100; font-weight: bold;">ICカード（1円単位優遇）</span>
+                    <div id="icPrice" style="font-size: 24px; font-weight: bold; color: #e65100; margin-top: 5px;">- 円</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript ロジック -->
+    <script>
+        // 正確な接続グラフ構造（隣接リスト）
+        const stationGraph = {
+            "岩山中央": ["南岩山"],
+            "南岩山": ["岩山中央", "大福本町"],
+            "大福本町": ["南岩山", "大福エントランス"],
+            "大福エントランス": ["大福本町", "DIF光台"],
+            "DIF光台": ["大福エントランス", "大福口", "木ノ葉"],
+            "大福口": ["DIF光台", "三ツ島"],
+            "三ツ島": ["大福口", "砂野台", "二島", "森山境"],
+            "砂野台": ["三ツ島", "海浜海風"],
+            "海浜海風": ["砂野台", "マインクラフト博物館"],
+            "マインクラフト博物館": ["海浜海風", "北倉山", "水の杜"],
+            "北倉山": ["マインクラフト博物館", "倉山"],
+            "倉山": ["北倉山", "雪狭間", "藤台・東港テクノパーク", "中川新町"],
+            "雪狭間": ["倉山", "海浦"],
+            "海浦": ["雪狭間", "湯原町"],
+            "湯原町": ["海浦", "海浦温泉"],
+            "海浦温泉": ["湯原町", "潮見町"],
+            "潮見町": ["海浦温泉", "南空町", "浦ヶ島競馬場"],
+            "南空町": ["潮見町", "緑営町"],
+            "緑営町": ["南空町", "浦ヶ島"],
+            "浦ヶ島": ["緑営町", "南浦ヶ島"],
+            "南浦ヶ島": ["浦ヶ島", "関中原"],
+            "関中原": ["南浦ヶ島", "島倉"],
+            "島倉": ["関中原", "島倉空港"],
+            "島倉空港": ["島倉", "空港国際線ターミナル"],
+            "空港国際線ターミナル": ["島倉空港"],
+
+            "木ノ葉": ["DIF光台"],
+
+            "二島": ["三ツ島", "三島"],
+            "三島": ["二島", "四島"],
+            "四島": ["三島", "楼澪嶼"],
+            "楼澪嶼": ["四島", "三ツ島"],
+            "森山砂野台": ["森山病院前", "三ツ島"],
+            "森山病院前": ["森山砂野台", "森山"],
+            "森山": ["森山病院前"],
+
+            "森山境": ["三ツ島", "東砂沢"],
+            "東砂沢": ["森山境", "砂沢中央"],
+            "砂沢中央": ["東砂沢"],
+
+            "水の杜": ["マインクラフト博物館", "新藤台東"],
+            "新藤台東": ["水の杜", "新藤台"],
+            "新藤台": ["新藤台東", "鳳島", "潮見樽沢町", "新藤台(東西線)"],
+            "鳳島": ["新藤台", "新村島"],
+            "新村島": ["鳳島", "園田"],
+            "園田": ["新村島", "村島"],
+            "村島": ["園田"],
+
+            "潮見樽沢町": ["新藤台(東西線)", "藤台本町"],
+            "新藤台(東西線)": ["潮見樽沢町", "藤台本町"],
+            "藤台本町": ["新藤台(東西線)", "倉山(東西線)"],
+            "藤台・東港テクノパーク": ["倉山(東西線)", "中川新町"],
+            "中川新町": ["藤台・東港テクノパーク", "潮路ヶ浜"],
+            "潮路ヶ浜": ["中川新町", "雪若松"],
+            "雪若松": ["潮路ヶ浜", "司城河原"],
+            "司城河原": ["雪若松", "葵谷沢"],
+            "葵谷沢": ["司城河原", "葵谷町"],
+            "葵谷町": ["葵谷沢"],
+
+            "浦ヶ島競馬場": ["潮見町"]
+        };
+
+        // セレクトボックスへの駅一覧登録（重複なく取得）
+        window.onload = function() {
+            const fromSelect = document.getElementById("fromStation");
+            const toSelect = document.getElementById("toStation");
+            const stationNames = Object.keys(stationGraph);
+
+            stationNames.forEach(stName => {
+                let opt1 = document.createElement("option");
+                opt1.value = stName;
+                opt1.text = stName;
+                fromSelect.appendChild(opt1);
+
+                let opt2 = document.createElement("option");
+                opt2.value = stName;
+                opt2.text = stName;
+                toSelect.appendChild(opt2);
+            });
+            fromSelect.value = "岩山中央";
+            toSelect.value = "島倉";
+        };
+
+        // 幅優先探索（BFS）による最短経路探索
+        function findShortestPath(start, goal) {
+            if (start === goal) return [start];
+            let queue = [[start]];
+            let visited = new Set([start]);
+
+            while (queue.length > 0) {
+                let path = queue.shift();
+                let node = path[path.length - 1];
+
+                if (node === goal) return path;
+
+                let neighbors = stationGraph[node] || [];
+                for (let neighbor of neighbors) {
+                    if (!visited.has(neighbor)) {
+                        visited.add(neighbor);
+                        let newPath = [...path, neighbor];
+                        queue.push(newPath);
+                    }
+                }
+            }
+            return null;
+        }
+
+        // 運賃計算ロジック（岩山中央〜島倉間で約650円目安、ICは1円単位優遇）
+        function calculateFare(stationCount) {
+            if (stationCount <= 0) return { ticket: 0, ic: 0 };
+
+            let basePrice = 150 + (stationCount * 22);
+            if (stationCount >= 22) {
+                basePrice = 650;
+            }
+
+            const ticketFare = Math.ceil(basePrice / 10) * 10;
+            // 1円単位のけた優遇（端数を切り捨てず維持）
+            const icRaw = ticketFare * 0.98 - 2; 
+            const icFare = Math.max(170, Math.round(icRaw));
+
+            return { ticket: ticketFare, ic: icFare };
+        }
+
+        function searchFare() {
+            const fromStation = document.getElementById("fromStation").value;
+            const toStation = document.getElementById("toStation").value;
+
+            if (fromStation === toStation) {
+                alert("出発駅と到着駅が同じです。別の駅を選択してください。");
+                return;
+            }
+
+            const path = findShortestPath(fromStation, toStation);
+            if (!path) {
+                alert("選択された駅間の経路が見つかりません。");
+                return;
+            }
+
+            // 駅数（区間数 = 経由駅数 - 1）
+            const stationCount = path.length - 1;
+            const fares = calculateFare(stationCount);
+
+            document.getElementById("routeText").innerText = `${fromStation} から ${toStation} まで （経由駅数: ${stationCount}駅）`;
+            //document.getElementById("pathText").innerText = `経路: ${path.join(" ➔ ")}`;
+            document.getElementById("ticketPrice").innerText = `${fares.ticket} 円`;
+            document.getElementById("icPrice").innerText = `${fares.ic} 円`;
+            document.getElementById("resultArea").style.display = "block";
+        }
+    </script>
+
+     <!-- フッター -->
+    <footer id="tq_footer">
+        <div id="footer_content">
+            <p class="topLink_sp"><a href="/" data-tq-ga="footer_link">T急電気鐡道トップ</a></p><br>
+            <div class="footer_top">
+                <div class="footer_top_link">
+                    <p class="link_genre"><a href="railway/railway.html" data-tq-ga="footer_link">鉄道・きっぷの予約</a></p>
+                    <ul class="category_link noJQ">
+                        <li><a href="./booking.html" data-tq-ga="footer_link">きっぷの予約・運賃</a></li>
+                        <li><a href="./delay_certificate.html" data-tq-ga="footer_link">遅延証明書</a></li>
+                        <li><a href="./extratrain.html" data-tq-ga="footer_link">臨時列車</a></li>
+                    </ul>
+                </div>
+                <div class="footer_top_link">
+                    <p class="link_genre"><a href="company/company.html" data-tq-ga="footer_link">企業情報</a></p>
+                    <ul class="category_link noJQ">
+                        <li><a href="../company/about.html" data-tq-ga="footer_link">企業概要</a></li>
+                        <li><a href="../company/ir.html" data-tq-ga="footer_link">IR情報</a></li>
+                        <li><a href="../company/csr.html" data-tq-ga="footer_link">CSR活動</a></li>
+                        <li><a href="../company/press.html" data-tq-ga="footer_link">ニュースリリース</a></li>
+                    </ul>
+                </div>
+                <div class="footer_top_link">
+                    <p class="link_genre"><a href="../company/recruit.html" data-tq-ga="footer_link">採用情報</a></p>
+                </div></div><br>
+
+            <div class="footer_bottom">
+                <ul class="footer_bottom_link">
+                    <li><a href="../other/safety.html" data-tq-ga="footer_link">安全への取り組み</a></li>
+                    <li><a href="../other/assistance.html" data-tq-ga="footer_link">お身体の不自由なお客さまへ</a></li>
+                    <li><a href="../other/faq.html" data-tq-ga="footer_link">よくある質問</a></li>
+                    <li><a href="../other/press.html" data-tq-ga="footer_link">ニュースリリース一覧</a></li>
+                </ul><br>
+
+                <ul class="footer_bottom_link02">
+                    <li><a href="../other2/terms.html" data-tq-ga="footer_link">ウェブサイト利用規約</a></li>
+                    <li><a href="../other2/privacy.html" data-tq-ga="footer_link">個人情報保護方針</a></li>
+                    <li><a href="../other2/compliance.html" data-tq-ga="footer_link">コンプライアンス</a></li>
+                    <li><a href="../other2/accessibility.html" data-tq-ga="footer_link">ウェブアクセシビリティ方針</a></li>
+                </ul>
+            </div></div><br><br>
+        <p class="copy">Copyright © T急電気鐡道株式会社 All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
